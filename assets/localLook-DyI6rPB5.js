@@ -1,0 +1,1 @@
+import{LOOKS as t,figureOf as k,localLookStore as e}from"./appearance-CqFFzYc1.js";function a(l=e()){const{look_set:r,look:o}=l.load();return r&&k(o.body)!=="rook"?{look:o,looks:t}:null}export{a as localRaidLook};
