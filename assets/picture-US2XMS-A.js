@@ -1,0 +1,1 @@
+import{budget as i}from"./pace-CTz6OtAs.js";const n=(t,a,s,o)=>Math.min(s||1,o.ratio,Math.sqrt(o.most/(t*a))),c=(t,a,s,o)=>Math.min(1,Math.min(s||1,1.5,Math.sqrt(i.first/(t*a)))/n(t,a,s,o)),e=t=>Math.max(1,t/1080),m={value:1};export{m as a,c as f,n,e as p};

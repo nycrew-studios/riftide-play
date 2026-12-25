@@ -1,0 +1,19 @@
+import{m as S}from"./BufferGeometryUtils-BEGqQ8ax.js";import{W as x}from"./wishing-well-DbaI4N0e.js";import{F as E}from"./kit-DacIlVKA.js";import{cF as W,bE as F,cW as h,ft as y,c as G,F as P,S as B,C,D as T,A as X}from"./three.core-ChG_Aowe.js";import"./three.module-ThdhuBBd.js";const w=Math.PI,D=[11120824,9147292,12105388,9804436],I=[6971234,5722202,7826022,6182232],L=new Set(["ice","lava"]),l={rows:3,count:11,high:.26,inside:.6},A=.5,N=664630,_=new C(5818623),R=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");function Z(t,r){const{rows:e,count:a,high:o,inside:i}=l,m=x.r-i;for(let s=0;s<e;s++){const d=s===e-1,p=d?x.r+.05:x.r-s*.02,g=d?m+.09:m;for(let u=0;u<a;u++){const b=(u+s/2)/a*2*w,M=p-g/2,v=new F(2*w*p/a*.94,o*(.95+.05*Math.sin(u*5+s)),g,2,1,1),f=v.attributes.position;for(let c=0;c<f.count;c++)Math.abs(f.getX(c))>.01&&(f.setX(c,f.getX(c)*(f.getZ(c)>0?1:.72)),f.setZ(c,f.getZ(c)-.05));v.computeVertexNormals(),t.rock(v,r[(u*3+s)%r.length],Math.sin(b)*M,o*(s+.5),Math.cos(b)*M,0,b,0,.3)}}t.rock(new h(i+.02,i+.02,e*o,18,1,!0).scale(-1,1,1),3817544,0,e*o/2,0)}function z(t){for(const o of[-1,1])t.bar([o*.86,.6,0],[o*.8,1.78,0],.075,t.darkWood),t.bar([o*.83,1.1,0],[o*.6,.8,.34],.04,t.timber),t.stud(o*.8,1.6,.08,.03);t.bar([-.98,1.6,0],[.98,1.6,0],.062,t.timber,t.wood,8);for(let o=0;o<6;o++)t.put(new y(.083,.021,5,10),t.cord,.18+o*.043,1.6,0,t.wood,0,w/2,0,0,E.Rope);t.bar([.98,1.6,0],[1.02,1.36,.07],.022,t.iron,t.metal),t.bar([1.02,1.36,.07],[1.16,1.36,.07],.026,t.timber),t.bar([.3,1.54,.05],[.5,1.2,.6],.014,t.cord);const r=.5,e=.62,a=l.rows*l.high;t.put(new h(.17,.135,.27,10,1,!0),t.timber,r,a+.135,e,t.wood),t.put(new h(.15,.15,.015,10),1845811,r,a+.2,e,t.wood);for(const[o,i]of[[.06,.15],[.21,.17]])t.put(new h(i,i-.006,.035,10,1,!0),t.iron,r,a+o,e,t.metal,0,0,0,.5);t.put(new y(.16,.012,4,10,w),t.iron,r,a+.26,e,t.metal)}function V(t){const r=l.rows*l.high+.03;for(let e=-3;e<=3;e++)t.plank(e%2?t.timber:t.palePlank,.235,.06,2*Math.sqrt(.9**2-(e*.24)**2),e*.245,r,0,0,.01*e);for(const e of[-1,1]){t.ironBar(1.62,.025,.1,0,r+.04,e*.36,0,0,0,t.iron,.6);for(let a=-2;a<=2;a++)t.stud(a*.3,r+.056,e*.36,.024)}}const Y=()=>new B({transparent:!0,depthWrite:!1,blending:X,side:T,fog:!1,uniforms:{light:{value:_},power:{value:1},t:{value:0}},vertexShader:`
+attribute float up;
+varying vec2 at;
+varying float wall;
+void main() {
+at = position.xz / ${l.inside.toFixed(2)};
+wall = up;
+gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+}`,fragmentShader:`
+uniform vec3 light;
+uniform float power, t;
+varying vec2 at;
+varying float wall;
+float ring(float r, float f) { return (1. - f) * smoothstep(.12, 0., abs(r - .2 - .8 * f)); }
+void main() {
+float r = length(at);
+float pool = mix(1., .14, smoothstep(0., 1., r)) + .45 * (ring(r, fract(t)) + ring(r, fract(t + .5)));
+gl_FragColor = vec4(light * power * (wall >= 0. ? .3 * (1. - wall) : pool), 1.);
+}`});let n=null;function j([t,r]){const e=(m,s)=>{const d=m.toNonIndexed(),p=d.attributes.position;return d.setAttribute("up",new P(Array.from({length:p.count},(g,u)=>s(p.getY(u))),1)),d},a=e(new W(l.inside,32).rotateX(-w/2),()=>-1),o=e(new h(l.inside,l.inside,.26,32,1,!0).translate(0,.13,0),m=>m/.26),i=new G(S([a,o]),Y());return i.name="Well water",i.position.set(t,A+.01,r),{mesh:i,uniforms:i.material.uniforms,level:1,t:0,wave:0}}function Q(t,r,e){return n=null,t.base(r[0],r[1]),Z(t,e==="lava"?I:D),L.has(e)?(V(t),[]):(z(t),t.put(new W(l.inside+.02,24).rotateX(-w/2),N,0,A,0,t.wood),n=j(r),q({ready:!0,flash:0},0),[n.mesh])}function q({ready:t,flash:r},e){if(!n)return;const a=!!R?.matches,o=t?1:.14;n.t+=e,n.level=e>0?n.level+Math.max(-e*1.4,Math.min(e*1.4,o-n.level)):o;const i=a?1:.88+.12*Math.sin(n.t*1.7);a||(n.wave=(n.wave+e*(.28+r*.5))%1),n.uniforms.power.value=n.level*i+r*1.6,n.uniforms.t.value=a?.5:n.wave}export{Q as buildWell,q as syncWell};

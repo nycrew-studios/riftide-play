@@ -2,22 +2,51 @@
 <html lang="en" data-art-style="chiaroscuro">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // SPEC-0189: after a raid the first frame is the ferry, not the title (src/launch/wayHomeNote.ts). The last picture of the raid page
+      // stays on top until this page has drawn its own (src/ui/launch.css). In the head, because the browser can draw a frame before the
+      // body is complete.
+      try {
+        if (Date.now() - sessionStorage.getItem('riftide.way-home') < 60000) {
+          const root = document.documentElement;
+          root.classList.add('is-way-home');
+          const rule = Object.assign(document.createElement('style'), { textContent: '@view-transition { navigation: auto; }' });
+          document.head.append(rule);
+          getComputedStyle(root).opacity; // the browser must know the rule before the first frame
+          window.wayHomeDrawn = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+            root.classList.add('is-drawn');
+            rule.remove(); // only for this change of page
+            setTimeout(() => root.classList.remove('is-way-home', 'is-drawn'), 1000);
+          }));
+          setTimeout(wayHomeDrawn, 1500);
+        }
+      } catch { /* The title shows. */ }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#08090f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="preload" href="./fonts/metamorphous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/signika-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./wasm/combat_core.wasm" as="fetch" type="application/wasm" crossorigin />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2308090f'/><polygon points='16,4 26,16 16,28 6,16' fill='%23ff9e42'/></svg>" />
     <title>The Breaking</title>
-    <script type="module" crossorigin src="./assets/main-cvnvg9LG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CPswUOUb.css">
+    <script type="module" crossorigin src="./assets/main-e8CFfOIM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DwojjwKy.css">
   </head>
   <body>
     <div id="float-layer"></div>
     <div id="ui-root"></div>
     <main id="launch" data-phase="title" aria-label="The Breaking">
+      <script>
+        if (document.documentElement.classList.contains('is-way-home')) {
+          const main = document.currentScript.parentNode, plate = new Image();
+          main.dataset.wayHome = '';
+          Object.assign(plate, { className: 'launch-plate', decoding: 'sync', alt: '', src: './ui/bg/ferry-home.webp' });
+          main.append(plate);
+          plate.decode().then(wayHomeDrawn, wayHomeDrawn);
+        }
+      </script>
       <h1><span class="launch-crest"><img src="./ui/emblem.webp" alt="" /></span>THE BREAKING</h1>
       <div role="status">Loading game</div>
       <button type="button" hidden>Retry</button>

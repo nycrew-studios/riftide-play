@@ -1,0 +1,1 @@
+const g={f:1.1,m:1},h=e=>g[e[0]]??1;function m({position:e,skinIndex:r,skinWeight:f},a,n,l){if(a!==1)for(let o=0;o<r.length;o++){if(r[o]!==n||!f[o])continue;const c=(o>>2)*3,u=(a-1)*f[o];for(let t=0;t<3;t++)e[c+t]+=u*(e[c+t]-l[t])}}export{m as g,h};
